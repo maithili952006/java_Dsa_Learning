@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+</head>
+<body>
+
+    <h2>Student Registration</h2>
+    
+    <!-- Added an id="successMsg" style, initially hidden -->
+    <h3 id="successMsg" style="color: green; display: none;">Registration Successful!</h3>
+
+    <!-- Form with onsubmit event to handle the message and prevent page reload -->
+    <form id="regForm" onsubmit="showSuccess(event)">
+        <label>Name:</label><br>
+        <input type="text" id="name" name="name" required><br><br>
+
+        <label>Roll No:</label><br>
+        <input type="text" id="rollno" name="rollno" required><br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        function showSuccess(event) {
+            // Prevent the page from reloading
+            event.preventDefault();
+
+            // Get values entered by the user
+            const name = document.getElementById("name").value;
+            const rollno = document.getElementById("rollno").value;
+
+            // Hide the form and show the success message with details
+            document.getElementById("regForm").style.display = "none";
+            const successHeading = document.getElementById("successMsg");
+            successHeading.innerHTML = `Registration Successful!<br><br>Name: ${name}<br>Roll No: ${rollno}`;
+            successHeading.style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
